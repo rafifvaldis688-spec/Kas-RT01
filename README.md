@@ -18,7 +18,7 @@ GitHub menyimpan kode sumber; PHP dan MySQL harus dijalankan pada server yang me
 
 Folder `vercel-app` berisi versi Node.js/Postgres untuk Vercel; jangan deploy folder root karena berkas PHP di root dipakai untuk XAMPP.
 
-1. Buat project Postgres di Neon, lalu jalankan isi `vercel-app/schema.sql` di SQL Editor Neon.
+1. Buat project Postgres di Neon. Tabel transaksi dibuat otomatis saat API pertama kali dipakai; `vercel-app/schema.sql` tersedia jika ingin membuatnya manual.
 2. Di Vercel, impor repo `rafifvaldis688-spec/Kas-RT01` dan pilih **Root Directory** `vercel-app`.
 3. Tambahkan environment variables untuk Production dan Preview:
    - `DATABASE_URL`: connection string Neon (pilih pooled connection string).
