@@ -14,6 +14,19 @@ Jangan unggah `config.local.php` ke GitHub. Untuk hosting, buat `config.local.ph
 
 GitHub menyimpan kode sumber; PHP dan MySQL harus dijalankan pada server yang mendukung keduanya agar aplikasi dan tautan laporan dapat digunakan.
 
+## Deploy versi Vercel
+
+Folder `vercel-app` berisi versi Node.js/Postgres untuk Vercel; jangan deploy folder root karena berkas PHP di root dipakai untuk XAMPP.
+
+1. Buat project Postgres di Neon, lalu jalankan isi `vercel-app/schema.sql` di SQL Editor Neon.
+2. Di Vercel, impor repo `rafifvaldis688-spec/Kas-RT01` dan pilih **Root Directory** `vercel-app`.
+3. Tambahkan environment variables untuk Production dan Preview:
+   - `DATABASE_URL`: connection string Neon (pilih pooled connection string).
+   - `ADMIN_PASSWORD`: kata sandi admin yang Anda tentukan.
+4. Deploy. Halaman utama membuka admin; tombol **Bagikan Laporan** menghasilkan tautan baca saja.
+
+Simpan nilai environment tersebut hanya di pengaturan Vercel, jangan di GitHub. Vercel menjalankan API sebagai Node.js Functions, dan Neon menyediakan driver Postgres serverless yang digunakan proyek ini.
+
 ## Deploy ke hosting PHP/MySQL
 
 1. Buat akun hosting gratis dan subdomain, lalu buat database MySQL dari panel hosting.

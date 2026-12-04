@@ -3,3 +3,4 @@ config.local.php
 *.sql.gz
 *.dump
 Kas-RT01-hosting.zip
+Kas-RT01-hosting/

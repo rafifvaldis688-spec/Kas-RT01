@@ -1,0 +1,11 @@
+{
+  "name": "kas-rt01-vercel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2"
+  }
+}
