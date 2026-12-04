@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b57">
+<title>LAPORAN KAS RT 01</title>
+<style>
+:root{--green:#d9232b;--green-dark:#a9161d;--green-soft:#351719;--ink:#eadcc2;--muted:#a69a88;--line:#39332c;--bg:#0b0b0c;--white:#171615;--red:#f04448;--red-soft:#351719;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}button,input,select,textarea{font:inherit}.app{max-width:1180px;margin:0 auto;padding:30px 24px 48px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:64px;height:64px;flex:none;object-fit:cover;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 6px 16px #176b5730}.brand h1{font-size:22px;letter-spacing:-.5px;margin:0 0 3px}.brand p{margin:0;color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #183e2e12}.btn-primary{background:var(--green);border-color:var(--green);color:#fff}.btn-primary:hover{background:var(--green-dark)}.btn-danger{color:var(--red);border-color:#f0d8d6;background:#fff}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:23px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 20px;box-shadow:var(--shadow);min-width:0}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:13px}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px}.stat:nth-child(1) .stat-icon{background:var(--green-soft);color:var(--green)}.stat:nth-child(2) .stat-icon{background:var(--red-soft);color:var(--red)}.stat:nth-child(3) .stat-icon{background:#edf1ff;color:#5267bd}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin-top:13px;overflow-wrap:anywhere}.stat-note{font-size:12px;color:var(--muted);margin-top:5px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:20px 21px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}.panel-title{margin:0;font-size:17px;letter-spacing:-.2px}.panel-subtitle{margin:4px 0 0;color:var(--muted);font-size:12px}.toolbar{padding:0 21px 17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--muted);cursor:pointer;font-weight:600;font-size:12px}.filter.active{background:var(--green-soft);border-color:#cce5d9;color:var(--green)}.search{min-width:220px;max-width:300px;flex:1;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 12px 9px 34px;outline:none}.search:before{content:'⌕';position:absolute;left:12px;top:4px;color:var(--muted);font-size:21px}.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#77ad98;box-shadow:0 0 0 3px #176b5712}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}thead{background:#f8faf9}th{padding:12px 20px;text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.55px;font-weight:700;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{padding:14px 20px;border-bottom:1px solid #edf1ee;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.date-cell{font-weight:650;white-space:nowrap}.desc{font-weight:600}.type{display:inline-flex;align-items:center;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:750}.type.in{background:var(--green-soft);color:var(--green)}.type.out{background:var(--red-soft);color:var(--red)}.money{font-weight:750;white-space:nowrap}.money.in{color:var(--green)}.money.out{color:var(--red)}.actions{display:flex;gap:6px}.icon-btn{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:#63716a}.icon-btn:hover{background:#f5f8f6;color:var(--green)}.empty{text-align:center;padding:48px 20px;color:var(--muted)}.empty-icon{font-size:30px;margin-bottom:8px}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}.panel-foot{padding:13px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.overlay{position:fixed;inset:0;background:#10251dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.overlay.show{display:flex}.modal{width:min(100%,490px);background:#fff;border-radius:17px;box-shadow:0 20px 70px #081b1450;overflow:hidden}.modal-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font-size:18px}.close{border:0;background:transparent;font-size:24px;color:var(--muted);cursor:pointer}.modal-body{padding:21px 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#53635b}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;outline:none;background:#fff;color:var(--ink)}.field textarea{resize:vertical;min-height:82px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.notice{font-size:11px;color:var(--muted);margin:15px 0 0;line-height:1.5}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#203d32;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{text-align:center;color:#8a9891;font-size:11px;margin-top:18px}
+@media(max-width:700px){.app{padding:20px 14px 35px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.summary{grid-template-columns:1fr;gap:10px}.stat{padding:15px 17px}.stat-value{font-size:22px;margin-top:8px}.panel-head{padding:17px}.toolbar{padding:0 17px 14px}.search{min-width:100%;max-width:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+body{background:var(--bg);color:var(--ink)}
+.stat,.panel,.modal{background:var(--white);border-color:var(--line)}
+.btn,.filter,.icon-btn,.field input,.field select,.field textarea,.search input{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}.btn-primary:hover{background:var(--green-dark)}
+.brand-mark{background:#111}.stat:nth-child(1) .stat-icon{background:#332c20;color:#ead6b2}.stat:nth-child(2) .stat-icon{background:var(--red-soft);color:var(--red)}.stat:nth-child(3) .stat-icon{background:#28231d;color:#ead6b2}
+.type.in{background:#332c20;color:#ead6b2}.money.in{color:#ead6b2}.type.out{background:var(--red-soft);color:var(--red)}.money.out{color:var(--red)}
+.filter.active{background:#351719;border-color:#713034;color:#ff777a}thead{background:#211f1c}td{border-color:#302c27}.panel-foot,.modal-head{border-color:var(--line)}
+.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #d9232b24}
+.toast{background:#351719}</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><img class="brand-mark" src="logo-rt01.png" alt="Logo LAPORAN KAS RT 01"><div><h1>LAPORAN KAS RT 01</h1><p>Catetan duit warga sing apa anane</p></div></div>
+    <div class="top-actions">
+      <button class="btn" id="shareBtn" type="button">Bagikan Laporan</button>
+      <button class="btn" id="exportBtn" type="button">⇩ Ekspor CSV</button>
+      <button class="btn btn-primary" id="addBtn" type="button">＋ Tambah Transaksi</button>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="Ringkasan kas">
+    <article class="stat"><div class="stat-head"><span>Total Pemasukan</span><span class="stat-icon">↗</span></div><div class="stat-value" id="incomeTotal">Rp0</div><div class="stat-note">Akumulasi seluruh uang masuk</div></article>
+    <article class="stat"><div class="stat-head"><span>Total Pengeluaran</span><span class="stat-icon">↘</span></div><div class="stat-value" id="expenseTotal">Rp0</div><div class="stat-note">Akumulasi seluruh uang keluar</div></article>
+    <article class="stat"><div class="stat-head"><span>Saldo Kas Saat Ini</span><span class="stat-icon">▣</span></div><div class="stat-value" id="balanceTotal">Rp0</div><div class="stat-note">Pemasukan dikurangi pengeluaran</div></article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Riwayat Transaksi</h2><p class="panel-subtitle">Daftar pemasukan dan pengeluaran kas RT</p></div></div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter transaksi">
+        <button class="filter active" data-filter="all" type="button">Semua</button>
+        <button class="filter" data-filter="income" type="button">Pemasukan</button>
+        <button class="filter" data-filter="expense" type="button">Pengeluaran</button>
+      </div>
+      <div class="search"><input id="searchInput" type="search" placeholder="Cari keterangan atau tanggal..." aria-label="Cari transaksi"></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:145px">Tanggal</th><th style="width:135px">Jenis</th><th>Keterangan</th><th style="width:180px">Jumlah</th><th style="width:92px">Aksi</th></tr></thead>
+        <tbody id="transactionRows"></tbody>
+      </table>
+      <div class="empty" id="emptyState"><div class="empty-icon">▤</div><strong>Belum ada transaksi</strong><span>Tekan “Tambah Transaksi” untuk mulai mencatat kas RT.</span></div>
+    </div>
+    <div class="panel-foot"><span id="entryCount">0 transaksi</span><span>Data tersimpan di database MySQL</span></div>
+  </section>
+  <div class="footer">LAPORAN KAS RT 01 · Simpan dan kelola catatan kas lingkungan Anda</div>
+</main>
+
+<div class="overlay" id="formOverlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="formTitle">Tambah Transaksi</h2><button class="close" id="closeModal" type="button" aria-label="Tutup">×</button></div>
+    <form class="modal-body" id="transactionForm">
+      <div class="form-grid">
+        <div class="field"><label for="dateInput">Tanggal</label><input id="dateInput" type="date" required></div>
+        <div class="field"><label for="typeInput">Jenis Transaksi</label><select id="typeInput" required><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+        <div class="field full"><label for="amountInput">Jumlah (Rupiah)</label><input id="amountInput" type="number" min="1" step="1" placeholder="Contoh: 150000" required></div>
+        <div class="field full"><label for="descriptionInput">Keterangan</label><textarea id="descriptionInput" maxlength="180" placeholder="Contoh: Iuran warga bulan Desember" required></textarea></div>
+      </div>
+      <p class="notice">Pastikan tanggal, jenis transaksi, jumlah, dan keterangan sudah benar sebelum disimpan.</p>
+      <div class="modal-actions"><button class="btn" id="cancelBtn" type="button">Batal</button><button class="btn btn-primary" type="submit" id="saveBtn">Simpan Transaksi</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const API_URL = 'api.php';
+  const $ = (id) => document.getElementById(id);
+  let transactions = [];
+  let activeFilter = 'all';
+  let editingId = null;
+  let toastTimer;
+
+  async function apiRequest(method='GET', data=null, id=null) {
+    const url = id === null ? API_URL : `${API_URL}?id=${encodeURIComponent(id)}`;
+    const response = await fetch(url, {method, headers:data ? {'Content-Type':'application/json'} : {}, body:data ? JSON.stringify(data) : undefined});
+    const result = await response.json();
+    if (response.status === 401 && method !== 'GET') {
+      const password = prompt('Masukkan kata sandi admin untuk mengubah transaksi:');
+      if (!password) throw new Error('Login admin dibatalkan.');
+      const loginResponse = await fetch(`${API_URL}?action=login`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password})});
+      const loginResult = await loginResponse.json();
+      if (!loginResponse.ok) throw new Error(loginResult.error || 'Login admin gagal.');
+      return apiRequest(method, data, id);
+    }
+    if (!response.ok) throw new Error(result.error || 'Permintaan gagal.');
+    return result;
+  }
+  async function loadTransactions() {
+    try { const result = await apiRequest(); transactions = result.transactions || []; render(); }
+    catch (error) { showToast(error.message || 'Gagal memuat transaksi dari database.'); }
+  }
+  function formatRupiah(value) {
+    return new Intl.NumberFormat('id-ID', {style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value || 0);
+  }
+  function formatDate(value) {
+    if (!value) return '-';
+    const [y,m,d] = value.split('-').map(Number);
+    return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+  }
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function render() {
+    const income = transactions.filter(x => x.type === 'income').reduce((s,x) => s + Number(x.amount),0);
+    const expense = transactions.filter(x => x.type === 'expense').reduce((s,x) => s + Number(x.amount),0);
+    $('incomeTotal').textContent = formatRupiah(income);
+    $('expenseTotal').textContent = formatRupiah(expense);
+    $('balanceTotal').textContent = formatRupiah(income-expense);
+
+    const query = $('searchInput').value.trim().toLocaleLowerCase('id-ID');
+    const rows = transactions.filter(x => {
+      const matchesType = activeFilter === 'all' || x.type === activeFilter;
+      const haystack = `${x.date} ${x.description} ${x.type}`.toLocaleLowerCase('id-ID');
+      return matchesType && haystack.includes(query);
+    }).sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+
+    $('transactionRows').innerHTML = rows.map(x => `
+      <tr>
+        <td class="date-cell">${formatDate(x.date)}</td>
+        <td><span class="type ${x.type === 'income' ? 'in':'out'}">${x.type === 'income' ? 'Pemasukan':'Pengeluaran'}</span></td>
+        <td class="desc">${escapeHTML(x.description)}</td>
+        <td class="money ${x.type === 'income' ? 'in':'out'}">${x.type === 'income' ? '+':'−'} ${formatRupiah(Number(x.amount))}</td>
+        <td><div class="actions"><button class="icon-btn" data-action="edit" data-id="${escapeHTML(x.id)}" title="Ubah" aria-label="Ubah transaksi">✎</button><button class="icon-btn" data-action="delete" data-id="${escapeHTML(x.id)}" title="Hapus" aria-label="Hapus transaksi">×</button></div></td>
+      </tr>`).join('');
+    $('emptyState').style.display = rows.length ? 'none' : 'block';
+    $('entryCount').textContent = `${rows.length} transaksi ditampilkan · ${transactions.length} total transaksi`;
+  }
+  function openModal(item=null) {
+    editingId = item ? item.id : null;
+    $('formTitle').textContent = item ? 'Ubah Transaksi' : 'Tambah Transaksi';
+    $('saveBtn').textContent = item ? 'Simpan Perubahan' : 'Simpan Transaksi';
+    $('dateInput').value = item?.date || new Date().toLocaleDateString('en-CA');
+    $('typeInput').value = item?.type || 'income';
+    $('amountInput').value = item?.amount ?? '';
+    $('descriptionInput').value = item?.description || '';
+    $('formOverlay').classList.add('show');
+    setTimeout(() => $('dateInput').focus(), 30);
+  }
+  function closeModal() { $('formOverlay').classList.remove('show'); $('transactionForm').reset(); editingId=null; }
+  function showToast(message) {
+    $('toast').textContent = message;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2400);
+  }
+  $('addBtn').addEventListener('click', () => openModal());
+  $('shareBtn').addEventListener('click', async () => {
+    const link = new URL('laporan-bersama.php', window.location.href).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast('Link laporan baca saja berhasil disalin.');
+    } catch {
+      window.prompt('Salin link laporan baca saja ini:', link);
+    }
+  });
+  $('closeModal').addEventListener('click', closeModal);
+  $('cancelBtn').addEventListener('click', closeModal);
+  $('formOverlay').addEventListener('click', e => { if (e.target === $('formOverlay')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  $('transactionForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const amount = Number($('amountInput').value);
+    const description = $('descriptionInput').value.trim();
+    if (!Number.isSafeInteger(amount) || amount <= 0) { showToast('Jumlah harus berupa angka positif.'); return; }
+    if (!description) { showToast('Keterangan wajib diisi.'); return; }
+    const record = {id: editingId || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`), date:$('dateInput').value, type:$('typeInput').value, amount, description};
+    if (!record.date) { showToast('Tanggal wajib diisi.'); return; }
+    try {
+      const wasEditing = Boolean(editingId);
+      const result = await apiRequest(wasEditing ? 'PUT' : 'POST', record, wasEditing ? editingId : null);
+      if (wasEditing) transactions = transactions.map(x => x.id === editingId ? result.transaction : x);
+      else transactions.push(result.transaction);
+      render(); closeModal(); showToast(wasEditing ? 'Transaksi berhasil diperbarui.' : 'Transaksi berhasil disimpan.');
+    } catch (error) { showToast(error.message || 'Gagal menyimpan transaksi.'); }
+  });
+  document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  }));
+  $('searchInput').addEventListener('input', render);
+  $('transactionRows').addEventListener('click', async e => {
+    const button = e.target.closest('button[data-action]');
+    if (!button) return;
+    const item = transactions.find(x => x.id === button.dataset.id);
+    if (!item) return;
+    if (button.dataset.action === 'edit') openModal(item);
+    if (button.dataset.action === 'delete' && confirm(`Hapus transaksi “${item.description}”?`)) {
+      try {
+        await apiRequest('DELETE', null, item.id);
+        transactions = transactions.filter(x => x.id !== item.id);
+        render(); showToast('Transaksi berhasil dihapus.');
+      } catch (error) { showToast(error.message || 'Gagal menghapus transaksi.'); }
+    }
+  });
+  $('exportBtn').addEventListener('click', () => {
+    if (!transactions.length) { showToast('Belum ada transaksi untuk diekspor.'); return; }
+    const headers = ['Tanggal','Jenis','Jumlah (Rupiah)','Keterangan'];
+    const lines = transactions.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x => [x.date,x.type==='income'?'Pemasukan':'Pengeluaran',x.amount,x.description]);
+    const csv = [headers,...lines].map(row => row.map(value => `"${String(value).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+    const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=`laporan-kas-rt-${new Date().toLocaleDateString('en-CA')}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('File CSV berhasil dibuat.');
+  });
+  render();
+  loadTransactions();
+})();
+</script>
+</body>
+</html>
