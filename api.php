@@ -6,12 +6,6 @@ header('Cache-Control: no-store');
 require __DIR__ . '/config.php';
 session_start();
 
-// Sesuaikan jika kredensial MySQL lokal Anda berbeda.
-$dbHost = 'localhost';
-$dbName = 'laporan_kas_rt';
-$dbUser = 'root';
-$dbPass = '';
-
 function respond(int $status, array $body): never
 {
     http_response_code($status);
@@ -51,9 +45,9 @@ function validateTransaction(array $data): array
 
 try {
     $pdo = new PDO(
-        "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
-        $dbUser,
-        $dbPass,
+        "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
+        DB_USER,
+        DB_PASS,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
     );
 } catch (Throwable $error) {
