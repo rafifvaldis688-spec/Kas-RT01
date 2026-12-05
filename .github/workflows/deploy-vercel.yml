@@ -42,6 +42,10 @@ jobs:
         if: steps.token.outputs.ready == 'true'
         run: npm install --global vercel@latest
 
+      - name: Ambil pengaturan project
+        if: steps.token.outputs.ready == 'true'
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
       - name: Deploy production
         if: steps.token.outputs.ready == 'true'
         run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
