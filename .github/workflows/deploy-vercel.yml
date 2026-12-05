@@ -1,0 +1,47 @@
+name: Deploy ke Vercel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "vercel-app/**"
+      - ".github/workflows/deploy-vercel.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_k1RHdHuB0kqcOtJiw75IGdj5
+      VERCEL_PROJECT_ID: prj_tZuPj1h0lBt217dPeOsTBpVkC5A9
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    steps:
+      - name: Cek token Vercel
+        id: token
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy dilewati::Tambahkan repository secret VERCEL_TOKEN untuk mengaktifkan deploy otomatis."
+          fi
+
+      - name: Checkout
+        if: steps.token.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        if: steps.token.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Vercel CLI
+        if: steps.token.outputs.ready == 'true'
+        run: npm install --global vercel@latest
+
+      - name: Deploy production
+        if: steps.token.outputs.ready == 'true'
+        run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
